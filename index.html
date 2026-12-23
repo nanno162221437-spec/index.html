@@ -1,222 +1,12 @@
-
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أبطال البطولة الروبوتية</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: 'Cairo', sans-serif;
-  background: linear-gradient(135deg,#07152e,#102e59,#07152e);
-  color: white;
-  min-height: 100vh;
-  text-align: center;
-}
-
-.container {
-  max-width: 950px;
-  margin: auto;
-  padding: 35px 18px 60px;
-}
-
-.logo { font-size: 55px; }
-
-h1 {
-  color: #f6d477;
-  font-size: clamp(27px,5vw,43px);
-  margin: 10px 0;
-}
-
-.subtitle {
-  color: #d6e3f5;
-  font-size: 17px;
-  margin-bottom: 30px;
-}
-
-.panel {
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(246,212,119,.35);
-  border-radius: 22px;
-  padding: 25px 18px;
-  margin: 20px auto;
-  max-width: 720px;
-}
-
-button {
-  font-family: inherit;
-  border: none;
-  border-radius: 14px;
-  padding: 14px 28px;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
-  background: linear-gradient(135deg,#ffe49a,#d5a83d);
-  color: #142342;
-  margin: 12px;
-  transition: .2s;
-}
-
-button:hover { transform: scale(1.04); }
-
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.counter {
-  color: #f6d477;
-  font-size: 18px;
-  margin: 15px;
-}
-
-.progress {
-  background: #263c5c;
-  height: 9px;
-  border-radius: 20px;
-  overflow: hidden;
-  max-width: 500px;
-  margin: 15px auto 25px;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background: #f6d477;
-  transition: .5s;
-}
-
-.winner {
-  background: linear-gradient(135deg,#fff8e8,#f1d99b);
-  color: #172b49;
-  border-radius: 20px;
-  padding: 22px 15px;
-  margin: 18px auto;
-  max-width: 540px;
-  animation: appear .7s ease;
-  box-shadow: 0 8px 25px #0005;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px) scale(.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.winner .medal { font-size: 48px; }
-
-.winner .place {
-  font-weight: 800;
-  color: #9a7020;
-  font-size: 18px;
-}
-
-.winner .name {
-  font-size: 27px;
-  font-weight: 900;
-  margin: 8px 0;
-}
-
-.winner .details {
-  font-size: 15px;
-  color: #42516a;
-}
-
-.finish {
-  font-size: 25px;
-  color: #ffe49a;
-  font-weight: 900;
-  margin-top: 30px;
-  animation: appear 1s ease;
-}
-
-.hidden { display: none; }
-
-footer {
-  color: #a9bad2;
-  font-size: 13px;
-  margin-top: 45px;
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-  <div class="logo">🏆🤖</div>
-
-  <h1>أبطال البطولة الروبوتية</h1>
-
-  <div class="subtitle">
-    لحظات التميز.. تستحق أن تُعلن
-    <br>
-    تكريم أبطال التحدي الخماسي والتحدي الفردي
-  </div>
-
-  <div class="panel" id="intro">
-
-    <div style="font-size:45px">🥇 🥈 🥉</div>
-
-    <h2 style="color:#ffe49a">استعدوا لإعلان النتائج</h2>
-
-    <p>نحتفي اليوم بالمبدعين الذين حوّلوا أفكارهم إلى إنجازات.</p>
-
-    <button onclick="startShow()">
-      🚀 تدشين إعلان النتائج
-    </button>
-
-  </div>
-
-  <div id="results" class="hidden">
-
-    <div class="counter" id="counter"></div>
-
-    <div class="progress">
-      <div class="progress-bar" id="progress"></div>
-    </div>
-
-    <div id="winnerArea"></div>
-
-    <button id="nextButton" onclick="revealNext()">
-      إعلان الفائز التالي 🎉
-    </button>
-
-    <div id="finish" class="hidden finish">
-      🎊 مبارك لجميع أبطالنا 🎊
-      <p style="font-size:17px;color:white">
-        أنتم فخر الإنجاز والإبداع والتميز
-      </p>
-      🏆
-    </div>
-
-  </div>
-
-  <footer>
-    بطولة كرة القدم الروبوتية | موسم 2026
-    <br>
-    التميز يبدأ بفكرة.. ويصنعه الإبداع
-  </footer>
-
-</div>
-
-<script>
-
 const winners = [
 
   // التحدي الخماسي - ابتدائي
   {
     category:"التحدي الخماسي",
     stage:"المرحلة الابتدائية",
-    place:"المركز الأول",
-    name:"المها العوني",
-    medal:"🥇"
+    place:"المركز الثالث",
+    name:"تمايا منشي",
+    medal:"🥉"
   },
   {
     category:"التحدي الخماسي",
@@ -228,19 +18,12 @@ const winners = [
   {
     category:"التحدي الخماسي",
     stage:"المرحلة الابتدائية",
-    place:"المركز الثالث",
-    name:"تمايا منشي",
-    medal:"🥉"
+    place:"المركز الأول",
+    name:"المها العوني",
+    medal:"🥇"
   },
 
   // التحدي الخماسي - متوسط
-  {
-    category:"التحدي الخماسي",
-    stage:"المرحلة المتوسطة",
-    place:"المركز الأول",
-    name:"رفيف هارون",
-    medal:"🥇"
-  },
   {
     category:"التحدي الخماسي",
     stage:"المرحلة المتوسطة",
@@ -248,14 +31,21 @@ const winners = [
     name:"مريم جمعه",
     medal:"🥈"
   },
+  {
+    category:"التحدي الخماسي",
+    stage:"المرحلة المتوسطة",
+    place:"المركز الأول",
+    name:"رفيف هارون",
+    medal:"🥇"
+  },
 
   // التحدي الفردي - ابتدائي
   {
     category:"التحدي الفردي",
     stage:"المرحلة الابتدائية",
-    place:"المركز الأول",
-    name:"سارة المازي",
-    medal:"🥇"
+    place:"المركز الثالث",
+    name:"أميرة خان",
+    medal:"🥉"
   },
   {
     category:"التحدي الفردي",
@@ -267,18 +57,18 @@ const winners = [
   {
     category:"التحدي الفردي",
     stage:"المرحلة الابتدائية",
-    place:"المركز الثالث",
-    name:"أميرة خان",
-    medal:"🥉"
+    place:"المركز الأول",
+    name:"سارة المازي",
+    medal:"🥇"
   },
 
   // التحدي الفردي - متوسط
   {
     category:"التحدي الفردي",
     stage:"المرحلة المتوسطة",
-    place:"المركز الأول",
-    name:"تمارا موسى",
-    medal:"🥇"
+    place:"المركز الثالث",
+    name:"جوري النهاري",
+    medal:"🥉"
   },
   {
     category:"التحدي الفردي",
@@ -290,87 +80,9 @@ const winners = [
   {
     category:"التحدي الفردي",
     stage:"المرحلة المتوسطة",
-    place:"المركز الثالث",
-    name:"جوري النهاري",
-    medal:"🥉"
+    place:"المركز الأول",
+    name:"تمارا موسى",
+    medal:"🥇"
   }
 
 ];
-
-let current = 0;
-
-function startShow() {
-  document.getElementById("intro").classList.add("hidden");
-  document.getElementById("results").classList.remove("hidden");
-  revealNext();
-}
-
-function revealNext() {
-
-  if (current >= winners.length) return;
-
-  const w = winners[current];
-
-  const card = document.createElement("div");
-  card.className = "winner";
-
-  card.innerHTML = `
-    <div class="medal">${w.medal}</div>
-    <div class="place">${w.place}</div>
-    <div class="name">${w.name}</div>
-    <div class="details">${w.category} | ${w.stage}</div>
-  `;
-
-  document.getElementById("winnerArea").appendChild(card);
-
-  current++;
-
-  document.getElementById("counter").textContent =
-    "تم إعلان " + current + " من " + winners.length + " فائزًا";
-
-  document.getElementById("progress").style.width =
-    (current / winners.length * 100) + "%";
-
-  if (current === winners.length) {
-    document.getElementById("nextButton").textContent =
-      "إنهاء حفل إعلان النتائج 🎊";
-
-    document.getElementById("nextButton").onclick = celebration;
-  }
-}
-
-function celebration() {
-  document.getElementById("nextButton").classList.add("hidden");
-  document.getElementById("finish").classList.remove("hidden");
-
-  for (let i = 0; i < 70; i++) {
-    const confetti = document.createElement("div");
-    confetti.textContent = ["🎉","✨","🎊","⭐","🏆"][Math.floor(Math.random()*5)];
-
-    confetti.style.position = "fixed";
-    confetti.style.left = Math.random()*100 + "vw";
-    confetti.style.top = "-30px";
-    confetti.style.fontSize = (18 + Math.random()*20) + "px";
-    confetti.style.pointerEvents = "none";
-    confetti.style.zIndex = "9999";
-
-    document.body.appendChild(confetti);
-
-    const duration = 2000 + Math.random()*3000;
-
-    confetti.animate([
-      { transform: "translateY(0) rotate(0deg)", opacity: 1 },
-      { transform: "translateY(110vh) rotate(600deg)", opacity: 0 }
-    ], {
-      duration: duration,
-      easing: "ease-in"
-    });
-
-    setTimeout(() => confetti.remove(), duration);
-  }
-}
-
-</script>
-
-</body>
-</html>
