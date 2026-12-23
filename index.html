@@ -4,140 +4,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الفائزين بدوري كرة القدم الروبوتية </title>
-
+<title>أبطال البطولة الروبوتية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: 'Cairo', sans-serif;
-  background: linear-gradient(135deg,#07152e,#102e59,#07152e);
-  color: white;
-  min-height: 100vh;
-  text-align: center;
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(135deg,#061329,#102e59,#061329);
+  color:white;
+  min-height:100vh;
+  text-align:center;
+  overflow-x:hidden;
 }
 
 .container {
-  max-width: 950px;
-  margin: auto;
-  padding: 35px 18px 60px;
+  max-width:950px;
+  margin:auto;
+  padding:35px 18px 60px;
 }
 
-.logo { font-size: 55px; }
+.hidden { display:none !important; }
+
+.logo { font-size:65px; }
 
 h1 {
-  color: #f6d477;
-  font-size: clamp(27px,5vw,43px);
-  margin: 10px 0;
+  color:#f6d477;
+  font-size:clamp(27px,5vw,43px);
+  margin:10px 0;
 }
 
 .subtitle {
-  color: #d6e3f5;
-  font-size: 17px;
-  margin-bottom: 30px;
-  line-height: 2;
+  color:#d6e3f5;
+  font-size:17px;
+  line-height:2;
 }
 
 .panel {
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(246,212,119,.35);
-  border-radius: 22px;
-  padding: 25px 18px;
-  margin: 20px auto;
-  max-width: 720px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(246,212,119,.4);
+  border-radius:24px;
+  padding:30px 18px;
+  margin:25px auto;
+  max-width:720px;
 }
 
 button {
-  font-family: inherit;
-  border: none;
-  border-radius: 14px;
-  padding: 14px 28px;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
-  background: linear-gradient(135deg,#ffe49a,#d5a83d);
-  color: #142342;
-  margin: 12px;
-  transition: .2s;
+  font-family:inherit;
+  border:none;
+  border-radius:15px;
+  padding:15px 30px;
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ffe49a,#d5a83d);
+  color:#142342;
+  margin:15px;
+  transition:.2s;
 }
 
-button:hover { transform: scale(1.04); }
+button:hover { transform:scale(1.05); }
+
+.intro-icons {
+  font-size:55px;
+  margin:20px;
+}
+
+/* شاشة العد التنازلي */
+
+#countdownPage {
+  min-height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.count-number {
+  font-size:clamp(100px,25vw,190px);
+  font-weight:900;
+  color:#ffe49a;
+  text-shadow:0 0 35px #d5a83d;
+  animation:numberPop .85s ease;
+  line-height:1.2;
+}
+
+@keyframes numberPop {
+  0% { transform:scale(.2);opacity:0; }
+  60% { transform:scale(1.3);opacity:1; }
+  100% { transform:scale(1);opacity:1; }
+}
+
+.ball-stage {
+  position:relative;
+  width:260px;
+  height:130px;
+  margin:10px auto;
+  overflow:visible;
+}
+
+.football {
+  position:absolute;
+  font-size:65px;
+  left:50%;
+  top:20px;
+  transform:translateX(-50%);
+  animation:ballKick .9s ease-out forwards;
+}
+
+@keyframes ballKick {
+  0% {
+    transform:translate(-50%,0) scale(.3) rotate(0deg);
+    opacity:0;
+  }
+  30% { opacity:1; }
+  100% {
+    transform:translate(170px,-80px) scale(1.1) rotate(540deg);
+    opacity:0;
+  }
+}
+
+.count-message {
+  color:#f6d477;
+  font-size:21px;
+  font-weight:800;
+}
+
+/* صفحة النتائج */
 
 .counter {
-  color: #f6d477;
-  font-size: 18px;
-  margin: 15px;
+  color:#f6d477;
+  font-size:18px;
+  margin:15px;
 }
 
 .progress {
-  background: #263c5c;
-  height: 9px;
-  border-radius: 20px;
-  overflow: hidden;
-  max-width: 500px;
-  margin: 15px auto 25px;
+  background:#263c5c;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+  max-width:500px;
+  margin:15px auto 25px;
 }
 
 .progress-bar {
-  height: 100%;
-  width: 0%;
-  background: #f6d477;
-  transition: .5s;
+  height:100%;
+  width:0%;
+  background:#f6d477;
+  transition:.5s;
 }
 
 .winner {
-  background: linear-gradient(135deg,#fff8e8,#f1d99b);
-  color: #172b49;
-  border-radius: 20px;
-  padding: 22px 15px;
-  margin: 18px auto;
-  max-width: 540px;
-  animation: appear .7s ease;
-  box-shadow: 0 8px 25px #0005;
+  background:linear-gradient(135deg,#fff8e8,#f1d99b);
+  color:#172b49;
+  border-radius:20px;
+  padding:22px 15px;
+  margin:18px auto;
+  max-width:540px;
+  animation:appear .7s ease;
+  box-shadow:0 8px 25px #0005;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(25px) scale(.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity:0;transform:translateY(25px) scale(.95); }
+  to { opacity:1;transform:translateY(0) scale(1); }
 }
 
-.winner .medal { font-size: 48px; }
+.winner .medal { font-size:55px; }
 
 .winner .place {
-  font-weight: 800;
-  color: #9a7020;
-  font-size: 18px;
+  font-weight:800;
+  color:#9a7020;
+  font-size:19px;
 }
 
 .winner .name {
-  font-size: 27px;
-  font-weight: 900;
-  margin: 8px 0;
+  font-size:29px;
+  font-weight:900;
+  margin:8px 0;
 }
 
 .winner .details {
-  font-size: 15px;
-  color: #42516a;
+  font-size:15px;
+  color:#42516a;
 }
 
 .finish {
-  font-size: 25px;
-  color: #ffe49a;
-  font-weight: 900;
-  margin-top: 30px;
-  animation: appear 1s ease;
-  line-height: 2;
+  font-size:26px;
+  color:#ffe49a;
+  font-weight:900;
+  margin-top:30px;
+  animation:appear 1s ease;
+  line-height:2;
 }
 
-.hidden { display: none; }
-
 footer {
-  color: #a9bad2;
-  font-size: 13px;
-  margin-top: 45px;
+  color:#a9bad2;
+  font-size:13px;
+  margin-top:45px;
 }
 
 </style>
@@ -147,26 +213,84 @@ footer {
 
 <div class="container">
 
+<!-- الصفحة الأولى -->
+
+<section id="welcomePage">
+
+  <div class="logo">🏆⚽🤖</div>
+
+  <h1>أبطال البطولة الروبوتية</h1>
+
+  <p class="subtitle">
+    بطولة كرة القدم الروبوتية
+    <br>
+    لحظات التميز.. تستحق أن تُعلن
+  </p>
+
+  <div class="panel">
+
+    <div class="intro-icons">🥇 🥈 🥉</div>
+
+    <h2 style="color:#ffe49a">هل أنتم مستعدون؟</h2>
+
+    <p>اقتربت لحظة إعلان الأبطال!</p>
+
+    <p style="color:#d6e3f5">
+      استعدوا للحظات من الحماس والتشويق
+    </p>
+
+    <button onclick="startCountdown()">
+      ⚽ ابدأ العد التنازلي
+    </button>
+
+  </div>
+
+</section>
+
+<!-- الصفحة الثانية: العد التنازلي -->
+
+<section id="countdownPage" class="hidden">
+
+  <h1>استعدوا لإعلان النتائج</h1>
+
+  <div id="number" class="count-number">5</div>
+
+  <div class="ball-stage" id="ballStage">
+    <div class="football">⚽</div>
+  </div>
+
+  <div class="count-message" id="countMessage">
+    بقي القليل على لحظة التتويج!
+  </div>
+
+</section>
+
+<!-- الصفحة الثالثة: إعلان النتائج -->
+
+<section id="resultsPage" class="hidden">
+
   <div class="logo">🏆🤖</div>
 
-  <h1>أبطال دوري كرة القدم الروبوتية </h1>
+  <h1>أبطال البطولة الروبوتية</h1>
 
-  <div class="subtitle">
+  <p class="subtitle">
     لحظات التميز.. تستحق أن تُعلن
     <br>
     تكريم أبطال التحدي الخماسي والتحدي الفردي
-  </div>
+  </p>
 
-  <div class="panel" id="intro">
+  <div class="panel" id="resultsIntro">
 
-    <div style="font-size:45px">🥇 🥈 🥉</div>
+    <div class="intro-icons">🥇 🥈 🥉</div>
 
-    <h2 style="color:#ffe49a">استعدوا لإعلان النتائج</h2>
+    <h2 style="color:#ffe49a">
+      حان وقت التتويج!
+    </h2>
 
     <p>نحتفي اليوم بالمبدعين الذين حوّلوا أفكارهم إلى إنجازات.</p>
 
     <button onclick="startShow()">
-      🚀 تدشين إعلان النتائج
+      🚀 ابدأ إعلان النتائج
     </button>
 
   </div>
@@ -195,11 +319,13 @@ footer {
 
   </div>
 
-  <footer>
-    بطولة كرة القدم الروبوتية | موسم 2026
-    <br>
-    التميز يبدأ بفكرة.. ويصنعه الإبداع
-  </footer>
+</section>
+
+<footer>
+  بطولة كرة القدم الروبوتية | موسم 2026
+  <br>
+  التميز يبدأ بفكرة.. ويصنعه الإبداع
+</footer>
 
 </div>
 
@@ -295,11 +421,70 @@ const winners = [
 ];
 
 let current = 0;
+let countdownTimer = null;
+
+function startCountdown() {
+
+  document.getElementById("welcomePage").classList.add("hidden");
+  document.getElementById("countdownPage").classList.remove("hidden");
+
+  let count = 5;
+
+  showNumber(count);
+
+  countdownTimer = setInterval(() => {
+
+    count--;
+
+    if (count > 0) {
+      showNumber(count);
+    } else {
+      clearInterval(countdownTimer);
+      document.getElementById("number").textContent = "⚽";
+      document.getElementById("number").style.animation = "numberPop .85s ease";
+
+      document.getElementById("countMessage").textContent =
+        "انطلق إعلان الأبطال!";
+
+      setTimeout(() => {
+        document.getElementById("countdownPage").classList.add("hidden");
+        document.getElementById("resultsPage").classList.remove("hidden");
+      }, 1200);
+    }
+
+  }, 1000);
+
+}
+
+function showNumber(value) {
+
+  const number = document.getElementById("number");
+
+  number.textContent = value;
+
+  number.style.animation = "none";
+  void number.offsetWidth;
+  number.style.animation = "numberPop .85s ease";
+
+  const stage = document.getElementById("ballStage");
+
+  const ball = document.createElement("div");
+  ball.className = "football";
+  ball.textContent = "⚽";
+
+  stage.appendChild(ball);
+
+  setTimeout(() => ball.remove(), 1000);
+
+}
 
 function startShow() {
-  document.getElementById("intro").classList.add("hidden");
+
+  document.getElementById("resultsIntro").classList.add("hidden");
   document.getElementById("results").classList.remove("hidden");
+
   revealNext();
+
 }
 
 function revealNext() {
@@ -329,20 +514,27 @@ function revealNext() {
     (current / winners.length * 100) + "%";
 
   if (current === winners.length) {
+
     document.getElementById("nextButton").textContent =
       "إنهاء حفل إعلان النتائج 🎊";
 
     document.getElementById("nextButton").onclick = celebration;
+
   }
+
 }
 
 function celebration() {
+
   document.getElementById("nextButton").classList.add("hidden");
   document.getElementById("finish").classList.remove("hidden");
 
   for (let i = 0; i < 70; i++) {
+
     const confetti = document.createElement("div");
-    confetti.textContent = ["🎉","✨","🎊","⭐","🏆"][Math.floor(Math.random()*5)];
+
+    confetti.textContent =
+      ["🎉","✨","🎊","⭐","🏆","⚽"][Math.floor(Math.random()*6)];
 
     confetti.style.position = "fixed";
     confetti.style.left = Math.random()*100 + "vw";
@@ -356,15 +548,17 @@ function celebration() {
     const duration = 2000 + Math.random()*3000;
 
     confetti.animate([
-      { transform: "translateY(0) rotate(0deg)", opacity: 1 },
-      { transform: "translateY(110vh) rotate(600deg)", opacity: 0 }
+      { transform:"translateY(0) rotate(0deg)", opacity:1 },
+      { transform:"translateY(110vh) rotate(600deg)", opacity:0 }
     ], {
-      duration: duration,
-      easing: "ease-in"
+      duration:duration,
+      easing:"ease-in"
     });
 
     setTimeout(() => confetti.remove(), duration);
+
   }
+
 }
 
 </script>
